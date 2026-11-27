@@ -36,18 +36,11 @@ class SomaSequence:
     session_id: str
 
 
-def _production_sys_path() -> None:
-    root = str(PACKAGE_DIR.parents[1])
-    if root not in sys.path:
-        sys.path.insert(0, root)
-
-
 def align_joints_and_rotations(
     joints_raw: np.ndarray,
     local_axis_angles: np.ndarray,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Apply production yaw-normalize + SOMA→OpenSim map to joints and FK rotations."""
-    _production_sys_path()
+    """Apply yaw normalisation and the SOMA→OpenSim map to joints and FK rotations."""
     from neckret._vendor import global_yaw_series, normalize_soma77_joints, soma_yup_to_opensim
 
     yaw = global_yaw_series(joints_raw)
@@ -67,7 +60,6 @@ def align_joints_and_rotations(
 
 
 def _facing_basis(ref: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    _production_sys_path()
     from neckret._vendor import _facing_basis as production_facing
 
     return production_facing(ref)
