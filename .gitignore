@@ -1,0 +1,7 @@
+third_party/
+outputs/
+data/
+neckret/models/*.osim
+neckret/models/geometry/*.vtp
+__pycache__/
+*.pyc
